@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ---------- */
+@theme inline {
+  /* Palette sampled from the Shujaa K9 Masters logo */
+  --color-brand: #504d6c;      /* banner slate */
+  --color-brand-700: #3e3b57;
+  --color-brand-950: #23212f;
+  --color-accent: #ed1b24;     /* logo red */
+  --color-accent-700: #c4131b;
+  --color-sand: #f2e7d5;       /* cream from the Malinois coat */
+  --color-soft: #f5f4f7;
+  --color-ink: #231f20;        /* logo black */
+  --color-muted: #5e5a6b;
+  --color-line: #e4e2ea;
+  --color-whatsapp: #138a4b;
+  --color-whatsapp-700: #0f7340;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-caveat), "Brush Script MT", cursive;
+
+  --shadow-card: 0 2px 6px rgb(9 45 82 / 0.05), 0 8px 24px rgb(9 45 82 / 0.07);
+  --shadow-lift: 0 4px 10px rgb(9 45 82 / 0.08), 0 14px 32px rgb(9 45 82 / 0.12);
+  --radius-card: 1rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  .dark-surface :focus-visible {
+    outline-color: var(--color-sand);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
